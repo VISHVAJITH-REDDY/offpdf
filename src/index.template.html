@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 main{max-width:640px;margin:0 auto;padding:32px 20px}
 h1{font-size:28px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 24px}
-#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#tabs{margin-bottom:16px}.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.grp>span{width:68px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 #tabs button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
 #tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #drop{border:2px dashed var(--line);border-radius:12px;padding:32px;text-align:center;cursor:pointer;background:var(--card)}
@@ -17,20 +17,31 @@ li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li smal
 label{display:block;font-size:14px;margin:12px 0 4px}input[type=text],select{width:100%;padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 #go{margin-top:16px;width:100%;padding:12px;font:inherit;font-weight:600;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}#go:disabled{opacity:.4;cursor:default}
 #status{min-height:1.5em;margin-top:10px;color:var(--mut)}#status.bad{color:#dc2626}
+#fields>div{margin-bottom:2px}.check{display:flex;gap:8px;align-items:center;margin-top:12px}.check label{margin:0}.row{display:flex;gap:14px;align-items:center;margin:12px 0 6px}.row label{margin:0;display:flex;gap:6px;align-items:center}button.small{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:4px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+#pad{width:100%;height:auto;aspect-ratio:10/3;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;display:block}
+input[type=number]{width:100%;padding:8px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 footer{margin-top:32px;font-size:13px;color:var(--mut)}
 </style></head><body><main>
-<h1>offpdf</h1><p class="sub">Merge, split, rotate and edit PDFs. Everything happens in this page. No upload, no account, works offline.</p>
+<h1>offpdf</h1><p class="sub">Organize, edit and convert PDFs. Everything happens in this page. No upload, no account, works offline.</p>
 <div id="tabs" role="tablist"></div>
 <div id="drop"><strong>Drop files here</strong> or click to choose<p id="hint"></p></div>
 <input id="picker" type="file" hidden>
 <ul id="list"></ul>
-<div id="fieldwrap" hidden><label id="fieldlabel" for="field"></label><input id="field" type="text" autocomplete="off"></div>
-<div id="anglewrap" hidden><label for="angle">Rotate clockwise</label><select id="angle"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+<div id="signwrap" hidden>
+  <div class="row"><label><input type="radio" name="sigmode" value="draw" checked> Draw</label><label><input type="radio" name="sigmode" value="type"> Type</label><button type="button" id="sigclear" class="small">Clear</button></div>
+  <input id="sigtext" type="text" placeholder="Type your name" hidden autocomplete="off">
+  <canvas id="pad" width="600" height="180" aria-label="Signature pad"></canvas>
+</div>
+<div id="fields"></div>
 <button id="go" type="button" disabled>Create PDF</button>
 <div id="status" role="status"></div>
-<footer>Open source (MIT). Password-protected PDFs and compression are not supported yet.</footer>
+<footer>Open source (MIT). Not supported yet: password-protected PDFs, OCR, Word/Excel/PowerPoint conversion.</footer>
 </main>
 <script>/*PDFLIB*/</script>
+<script>/*FFLATE*/</script>
+<script type="text/plain" id="pdfjs-main">/*PDFJS*/</script>
+<script type="text/plain" id="pdfjs-worker">/*PDFJSWORKER*/</script>
 <script>/*CORE*/</script>
+<script>/*RENDER*/</script>
 <script>/*APP*/</script>
 </body></html>

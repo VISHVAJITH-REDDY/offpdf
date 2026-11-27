@@ -1,11 +1,15 @@
 {
   "name": "offpdf",
   "version": "0.1.0",
-  "description": "Merge, split, rotate and edit PDFs in one offline HTML file. No upload, no account.",
+  "description": "Organize, edit and convert PDFs in one offline HTML file. No upload, no account.",
   "license": "MIT",
   "scripts": {
     "build": "node build.js",
-    "test": "node --test tests/*.test.js && npm run build && node tests/make-fixtures.js && python3 tests/ui_test.py"
+    "test": "node --test tests/*.test.js && npm run build && node tests/make-fixtures.js && python3 tests/make_heavy.py && python3 tests/render_test.py && python3 tests/ui_test.py"
   },
-  "dependencies": { "pdf-lib": "^1.17.1" }
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
 }
