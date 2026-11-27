@@ -25,7 +25,7 @@ Password-protected PDFs (it tells you), compression, text editing, OCR and signi
 ## Get it
 
 ```
-git clone <this repo> && cd offpdf
+git clone https://github.com/VISHVAJITH-REDDY/offpdf && cd offpdf
 npm install
 npm run build        # writes dist/offpdf.html (about 520 KB, pdf-lib included)
 ```
